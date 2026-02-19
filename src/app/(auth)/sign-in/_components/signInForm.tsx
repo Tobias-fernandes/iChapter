@@ -21,10 +21,8 @@ import { PasswordInput } from "@/components/ui/input-password";
 import { toast } from "sonner";
 import { Loader2Icon } from "lucide-react";
 // import { signIn } from "@/server/auth/sign-in/actions";
-import { getCookie } from "@/lib/cookies";
 
 import type { Route } from "next";
-import { COOKIE_NAMES } from "@/shared/constants/cookie-names";
 
 const formSchema = z.object({
   email: z.email({
@@ -81,21 +79,17 @@ const LoginForm = () => {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const isUserAgreedCookies = getCookie(COOKIE_NAMES.NAME);
-      if (!isUserAgreedCookies) {
-        throw new Error("You must accept cookies to sign in.");
-      }
-
       await new Promise((resolve) => setTimeout(resolve, 2000)); // Simulate network delay
       console.log("Form values:", values);
       // throw new Error("Simulated sign-in error"); // Simulate an error response
       //   await signIn(values.email, values.password);
 
-      toast.success("Successfully signed in!");
+      toast.success("Login realizado com sucesso!");
       router.push("/dashboard" as Route);
     } catch (error) {
       toast.error(
-        (error as Error).message || "Something went wrong. Please try again.",
+        (error as Error).message ||
+          "Ocorreu um erro ao tentar entrar. Por favor, tente novamente.",
       );
     }
   };

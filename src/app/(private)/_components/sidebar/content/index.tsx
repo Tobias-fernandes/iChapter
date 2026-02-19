@@ -8,28 +8,11 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-import { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { Route } from "next";
-import { ComponentPropsWithoutRef } from "react";
+import { INavGroup, ISidebarContentComponent } from "../@types";
 
-type NavItem = {
-  title: string;
-  url: string;
-  icon?: LucideIcon;
-};
-
-interface SidebarContentComponentProps {
-  mainData: NavItem[];
-  secondaryData: NavItem[];
-}
-
-interface NavGroupProps extends ComponentPropsWithoutRef<typeof SidebarGroup> {
-  label?: string;
-  items: NavItem[];
-}
-
-const NavGroup = ({ label, items, ...props }: NavGroupProps) => {
+const NavGroup = ({ label, items, ...props }: INavGroup) => {
   return (
     <SidebarGroup {...props}>
       {label && <SidebarGroupLabel>{label}</SidebarGroupLabel>}
@@ -52,14 +35,17 @@ const NavGroup = ({ label, items, ...props }: NavGroupProps) => {
   );
 };
 
-const SidebarContentComponent = ({
-  mainData,
-  secondaryData,
-}: SidebarContentComponentProps) => {
+const SidebarContentComponent = ({ data }: ISidebarContentComponent) => {
   return (
     <SidebarContent>
-      <NavGroup label="Menu" items={mainData} />
-      <NavGroup items={secondaryData} className="mt-auto" />
+      {data.map((group, index) => (
+        <NavGroup
+          key={index}
+          label={group.label}
+          items={group.items}
+          className={group.className}
+        />
+      ))}
     </SidebarContent>
   );
 };

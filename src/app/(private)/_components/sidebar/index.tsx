@@ -1,11 +1,12 @@
-import { ComponentProps } from "react";
 import {
   Home,
   Settings,
   Bell,
   BookOpen,
-  LucideIcon,
   ShieldCheck,
+  Calendar,
+  CircleDollarSign,
+  Users,
 } from "lucide-react";
 
 import { Sidebar } from "@/components/ui/sidebar";
@@ -14,27 +15,7 @@ import SidebarHeaderComponent from "./header";
 import SidebarFooterComponent from "./footer";
 import SidebarContentComponent from "./content";
 import { Separator } from "@/components/ui/separator";
-
-interface IDataMocks {
-  user: {
-    name: string;
-    avatar: string;
-    email: string;
-    position: string;
-  };
-
-  navMain: {
-    title: string;
-    url: string;
-    icon?: LucideIcon;
-  }[];
-
-  NavSecondary: {
-    title: string;
-    url: string;
-    icon?: LucideIcon;
-  }[];
-}
+import { IAppSidebar, IDataMocks } from "./@types";
 
 // Fake API data, replace with real API call
 const dataMocks: IDataMocks = {
@@ -45,51 +26,59 @@ const dataMocks: IDataMocks = {
     position: "mestre conselheiro",
   },
 
-  navMain: [
+  navGroups: [
     {
-      title: "Dashboard",
-      url: "/dashboard",
-      icon: Home,
+      label: "Menu",
+      items: [
+        {
+          title: "Dashboard",
+          url: "/dashboard",
+          icon: Home,
+        },
+        {
+          title: "Ritualística",
+          url: "/ritualistic",
+          icon: BookOpen,
+        },
+      ],
     },
     {
-      title: "Ritualística",
-      url: "/ritualistic",
-      icon: BookOpen,
-    },
-  ],
-
-  NavSecondary: [
-    {
-      title: "Notificações",
-      url: "/notifications",
-      icon: Bell,
+      label: "Meu Capítulo",
+      items: [
+        { title: "Membros", url: "/members", icon: Users },
+        { title: "Calendário", url: "/calendar", icon: Calendar },
+        { title: "Tesouraria", url: "/treasury", icon: CircleDollarSign },
+      ],
     },
     {
-      title: "Minha regularização",
-      url: "/regularization",
-      icon: ShieldCheck,
-    },
-    {
-      title: "Configurações",
-      url: "/settings",
-      icon: Settings,
+      items: [
+        {
+          title: "Notificações",
+          url: "/notifications",
+          icon: Bell,
+        },
+        {
+          title: "Minha regularização",
+          url: "/regularization",
+          icon: ShieldCheck,
+        },
+        {
+          title: "Configurações",
+          url: "/settings",
+          icon: Settings,
+        },
+      ],
+      className: "mt-auto",
     },
   ],
 };
-
-interface IAppSidebar extends ComponentProps<typeof Sidebar> {
-  pathName?: string;
-}
 
 const AppSidebar: React.FC<IAppSidebar> = async ({ ...props }) => {
   return (
     <Sidebar {...props}>
       <SidebarHeaderComponent />
 
-      <SidebarContentComponent
-        mainData={dataMocks.navMain}
-        secondaryData={dataMocks.NavSecondary}
-      />
+      <SidebarContentComponent data={dataMocks.navGroups} />
 
       <Separator className="my-2" />
 
