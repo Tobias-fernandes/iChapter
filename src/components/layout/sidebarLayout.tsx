@@ -14,7 +14,7 @@ export default async function SidebarLayout({
         } as CSSProperties
       }
     >
-      <AppSidebar variant="sidebar" />
+      <AppSidebar />
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
   );

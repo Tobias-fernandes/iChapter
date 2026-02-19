@@ -22,10 +22,9 @@ import { toast } from "sonner";
 import { Loader2Icon } from "lucide-react";
 import { signIn } from "@/features/auth/actions/sign-in";
 
-import type { Route } from "next";
 
 const formSchema = z.object({
-  email: z.email().min(1, "E-mail é obrigatório."),
+  email: z.email({ message: "Por favor, insira um e-mail válido." }),
 
   password: z.string().min(6, {
     message: "A senha deve ter pelo menos 6 caracteres.",
@@ -35,7 +34,7 @@ const formSchema = z.object({
 const SignInHeader: React.FC = () => {
   return (
     <div className="flex flex-col items-center space-y-2">
-      <Link href={"/" as Route} className="flex text-4xl font-extrabold">
+      <Link href={"/"} className="flex text-4xl font-extrabold">
         iChapter
       </Link>
       <h1 className="text-2xl leading-tight tracking-tight md:text-3xl">
@@ -48,8 +47,8 @@ const SignInHeader: React.FC = () => {
 const SignInFooter: React.FC = () => (
   <p>
     <span>Não tem uma conta?</span>{" "}
-    <Link href={"/sign-up" as Route} className="font-bold underline">
-      Cadastrar capítulo
+    <Link href={"/sign-up"} className="font-bold underline">
+      Cadastrar conta
     </Link>
   </p>
 );
@@ -57,7 +56,7 @@ const SignInFooter: React.FC = () => (
 const SignInForgot: React.FC = () => (
   <div className="flex items-center justify-end">
     <Link
-      href={"/forgot-password" as Route}
+      href={"/"}
       className="text-sm text-primary/50"
     >
       Esqueceu sua senha?
@@ -157,7 +156,7 @@ const SignInForm: React.FC = () => {
     <div className="flex justify-center items-center">
       <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
         <SignInHeader />
-        <div className="w-full rounded-2xl sm:w-75">
+        <div className="w-full max-w-md">
           <LoginForm />
         </div>
         <SignInFooter />

@@ -10,7 +10,9 @@ interface IDataMocks {
     email: string;
     position: string;
   };
-  navGroups: INavGroupData[];
+
+  mainNavGroups: INavGroup[];
+  bottomNavGroups: INavGroup[];
 }
 
 interface INavItem {

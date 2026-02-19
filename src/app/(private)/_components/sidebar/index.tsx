@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Home,
   Settings,
@@ -26,20 +28,12 @@ const dataMocks: IDataMocks = {
     position: "mestre conselheiro",
   },
 
-  navGroups: [
+  mainNavGroups: [
     {
       label: "Menu",
       items: [
-        {
-          title: "Dashboard",
-          url: "/dashboard",
-          icon: Home,
-        },
-        {
-          title: "Ritualística",
-          url: "/ritualistic",
-          icon: BookOpen,
-        },
+        { title: "Dashboard", url: "/dashboard", icon: Home },
+        { title: "Ritualística", url: "/ritualistic", icon: BookOpen },
       ],
     },
     {
@@ -50,35 +44,32 @@ const dataMocks: IDataMocks = {
         { title: "Tesouraria", url: "/treasury", icon: CircleDollarSign },
       ],
     },
+  ],
+
+  bottomNavGroups: [
     {
       items: [
-        {
-          title: "Notificações",
-          url: "/notifications",
-          icon: Bell,
-        },
+        { title: "Notificações", url: "/notifications", icon: Bell },
         {
           title: "Minha regularização",
           url: "/regularization",
           icon: ShieldCheck,
         },
-        {
-          title: "Configurações",
-          url: "/settings",
-          icon: Settings,
-        },
+        { title: "Configurações", url: "/settings", icon: Settings },
       ],
-      className: "mt-auto",
     },
   ],
 };
 
-const AppSidebar: React.FC<IAppSidebar> = async ({ ...props }) => {
+const AppSidebar: React.FC<IAppSidebar> = ({ ...props }) => {
   return (
     <Sidebar {...props}>
       <SidebarHeaderComponent />
 
-      <SidebarContentComponent data={dataMocks.navGroups} />
+      <SidebarContentComponent
+        mainGroups={dataMocks.mainNavGroups}
+        bottomGroups={dataMocks.bottomNavGroups}
+      />
 
       <Separator className="my-2" />
 

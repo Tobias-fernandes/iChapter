@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import type { Route } from "next";
 import Link from "next/link";
 
 const Unauthorized: React.FC = () => {
@@ -23,7 +22,7 @@ const Unauthorized: React.FC = () => {
           </p>
           <p className="mb-4 text-lg font-light">{content.description}</p>
           <Button asChild size={"lg"} className="text-lg transition-all group">
-            <Link href={"/sign-in" as Route} className="flex items-center">
+            <Link href={"/sign-in"} className="flex items-center">
               {content.buttonText}{" "}
               <ArrowRight className="ml-2 size-6 group-hover:translate-x-1 transition-transform" />
             </Link>

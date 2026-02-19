@@ -27,14 +27,16 @@ const UserCard = () => {
             {dataMocks.name.charAt(0).toUpperCase() || "U"}
           </AvatarFallback>
         </Avatar>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium truncate">
-            {dataMocks.name || "Usuário"}
-          </p>
+        <div>
+          <div className="flex-1 min-w-0">
+            <p className="ml-1.5 text-sm font-medium truncate">
+              {dataMocks.name || "Usuário"}
+            </p>
+          </div>
+          <Badge variant={"outline"} className="text-xs">
+            {dataMocks.position}
+          </Badge>
         </div>
-        <Badge variant={"outline"} className="text-xs">
-          {dataMocks.position}
-        </Badge>
       </div>
     </div>
   );
@@ -42,7 +44,7 @@ const UserCard = () => {
 
 const TitleCard = () => {
   return (
-    <div className="flex items-center gap-3 px-6 py-10">
+    <div className="flex items-center gap-3 px-6 py-4">
       <div className="bg-primary/10 w-10 h-10 rounded-xl flex items-center justify-center">
         <Crown className="h-6 w-6 text-primary" />
       </div>
