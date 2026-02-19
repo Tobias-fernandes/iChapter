@@ -3,7 +3,7 @@
 import { Crown, Shield, Users } from "lucide-react";
 import SignInForm from "./_components/signInForm";
 
-export default function SignInPage() {
+const SignInPage = () => {
   const features = [
     {
       name: "Shield",
@@ -49,15 +49,12 @@ export default function SignInPage() {
 
         <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-8">
           <div className="w-full max-w-md">
-            <div className="text-center mb-8 hidden">
-              <h1 className="text-2xl font-bold mb-2 tracking-tight">Entrar</h1>
-              <p className="text-muted-foreground">Acesse sua conta iChapter</p>
-            </div>
-
             <SignInForm />
           </div>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default SignInPage;

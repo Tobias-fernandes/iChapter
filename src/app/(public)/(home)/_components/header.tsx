@@ -28,6 +28,10 @@ const Header: React.FC = () => {
         <div className="flex items-center gap-4">
           <AnimatedThemeToggler variant="ghost" />
 
+          <Button variant={"outline"} asChild>
+            <Link href={"/sign-up" as Route}>Cadastrar-se</Link>
+          </Button>
+
           <Button asChild>
             <Link href={"/sign-in" as Route}>Entrar</Link>
           </Button>
@@ -58,10 +62,13 @@ const Header: React.FC = () => {
                   className="border w-full"
                 />
                 <DrawerClose asChild>
-                  <Button asChild type="button" size={"lg"}>
-                    <Link className="w-full" href={"/sign-in" as Route}>
-                      Entrar
-                    </Link>
+                  <Button variant={"outline"} asChild size={"lg"}>
+                    <Link href={"/sign-up" as Route}>Cadastrar-se</Link>
+                  </Button>
+                </DrawerClose>
+                <DrawerClose asChild>
+                  <Button asChild size={"lg"}>
+                    <Link href={"/sign-in" as Route}>Entrar</Link>
                   </Button>
                 </DrawerClose>
               </DrawerFooter>

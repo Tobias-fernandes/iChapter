@@ -25,11 +25,10 @@ import { signIn } from "@/features/auth/actions/sign-in";
 import type { Route } from "next";
 
 const formSchema = z.object({
-  email: z.email({
-    message: "Please, insert a valid email.",
-  }),
+  email: z.email().min(1, "E-mail é obrigatório."),
+
   password: z.string().min(6, {
-    message: "Password must be at least 6 characters long.",
+    message: "A senha deve ter pelo menos 6 caracteres.",
   }),
 });
 
@@ -48,8 +47,8 @@ const SignInHeader: React.FC = () => {
 
 const SignInFooter: React.FC = () => (
   <p>
-    <span>Não tem uma conta?</span>
-    <Link href={"/sign-up" as Route} className="ml-2 font-bold">
+    <span>Não tem uma conta?</span>{" "}
+    <Link href={"/sign-up" as Route} className="font-bold underline">
       Cadastrar capítulo
     </Link>
   </p>
@@ -79,19 +78,18 @@ const LoginForm = () => {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const { error } = await signIn(values.email, values.password);
+      const { success, error } = await signIn(values.email, values.password);
 
-      if (error) {
-        throw new Error(error);
+      if (!success) {
+        throw new Error(
+          error || "Falha ao realizar login. Por favor, tente novamente.",
+        );
       }
 
       toast.success("Login realizado com sucesso!");
-      router.push("/dashboard" as Route);
+      router.push("/dashboard");
     } catch (error) {
-      toast.error(
-        (error as Error).message ||
-          "Ocorreu um erro ao tentar entrar. Por favor, tente novamente.",
-      );
+      toast.error((error as Error).message);
     }
   };
 

@@ -11,8 +11,12 @@ export async function signIn(email: string, password: string) {
   });
 
   if (error) {
-    return { error: error.message };
+    return {
+      success: false,
+      error:
+        "Ocorreu um erro ao tentar entrar. Verifique suas credenciais e tente novamente.",
+    };
   }
 
-  return { error: null };
+  return { success: true, error: null };
 }

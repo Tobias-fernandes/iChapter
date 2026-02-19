@@ -20,21 +20,16 @@ const SidebarFooterComponent = () => {
     try {
       setIsLeaving(true);
 
-      const { error } = await signOut();
+      const { success, error } = await signOut();
 
-      if (error) {
-        throw new Error(error);
+      if (!success) {
+        throw new Error(error || "Erro ao desconectar-se.");
       }
 
       toast.success("Desconectado com sucesso.");
-
       router.push("/sign-in");
     } catch (error) {
-      toast.error(
-        `Erro ao desconectar-se: ${
-          error instanceof Error ? error.message : "Tente novamente."
-        }`,
-      );
+      toast.error((error as Error).message);
     } finally {
       setIsLeaving(false);
     }

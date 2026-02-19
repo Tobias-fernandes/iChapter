@@ -8,8 +8,12 @@ export async function signOut() {
   const { error } = await supabase.auth.signOut();
 
   if (error) {
-    return { error: error.message };
+    return {
+      success: false,
+      error:
+        "Ocorreu um erro ao tentar sair. Verifique sua conexão e tente novamente.",
+    };
   }
 
-  return { error: null };
+  return { success: true, error: null };
 }
