@@ -1,5 +1,12 @@
 import { ComponentProps } from "react";
-import { Home, Settings, Bell, BookOpen, LucideIcon, ShieldCheck } from "lucide-react";
+import {
+  Home,
+  Settings,
+  Bell,
+  BookOpen,
+  LucideIcon,
+  ShieldCheck,
+} from "lucide-react";
 
 import { Sidebar } from "@/components/ui/sidebar";
 
@@ -54,17 +61,17 @@ const dataMocks: IDataMocks = {
   NavSecondary: [
     {
       title: "Notificações",
-      url: "/admin/notifications",
+      url: "/notifications",
       icon: Bell,
     },
     {
       title: "Minha regularização",
-      url: "/admin/my-regularization",
+      url: "/regularization",
       icon: ShieldCheck,
     },
     {
       title: "Configurações",
-      url: "/admin/settings",
+      url: "/settings",
       icon: Settings,
     },
   ],
