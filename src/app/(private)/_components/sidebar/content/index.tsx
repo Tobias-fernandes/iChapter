@@ -19,8 +19,8 @@ const NavGroup = ({ label, items, ...props }: INavGroup) => {
 
       <SidebarGroupContent>
         <SidebarMenu>
-          {items.map(({ title, url, icon: Icon }) => (
-            <SidebarMenuItem key={title}>
+          {items.map(({ title, url, icon: Icon }, index) => (
+            <SidebarMenuItem key={index}>
               <SidebarMenuButton asChild>
                 <Link href={url as Route}>
                   {Icon && <Icon />}

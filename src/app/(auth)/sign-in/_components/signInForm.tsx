@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/input-password";
 import { toast } from "sonner";
 import { Loader2Icon } from "lucide-react";
-// import { signIn } from "@/server/auth/sign-in/actions";
+import { signIn } from "@/features/auth/actions/sign-in";
 
 import type { Route } from "next";
 
@@ -79,10 +79,11 @@ const LoginForm = () => {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 2000)); // Simulate network delay
-      console.log("Form values:", values);
-      // throw new Error("Simulated sign-in error"); // Simulate an error response
-      //   await signIn(values.email, values.password);
+      const { error } = await signIn(values.email, values.password);
+
+      if (error) {
+        throw new Error(error);
+      }
 
       toast.success("Login realizado com sucesso!");
       router.push("/dashboard" as Route);

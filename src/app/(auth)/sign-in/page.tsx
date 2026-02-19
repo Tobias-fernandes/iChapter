@@ -19,7 +19,7 @@ export default function SignInPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="flex min-h-[calc(100vh-120px)]">
+      <div className="flex min-h-screen">
         <div className="hidden lg:flex lg:w-1/2 bg-muted/30 items-center justify-center">
           <div className="text-center max-w-md px-8">
             <div className="bg-primary/10 w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-8">

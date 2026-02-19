@@ -8,33 +8,38 @@ import { Button } from "@/components/ui/button";
 
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { signOut } from "@/features/auth/actions/sign-out";
+import { CircleSlash } from "lucide-react";
 
 const SidebarFooterComponent = () => {
   const router = useRouter();
 
   const [isLeaving, setIsLeaving] = useState<boolean>(false);
 
-  // Function to handle sign out
   const handleSignOut = async () => {
-    // Simulate sign out process
     try {
-      // Simulate API call to sign out
       setIsLeaving(true);
 
-      await new Promise((resolve) => setTimeout(resolve, 1000)); // Simulate delay
+      const { error } = await signOut();
 
-      // On success
+      if (error) {
+        throw new Error(error);
+      }
+
       toast.success("Desconectado com sucesso.");
-      router.push("/");
+
+      router.push("/sign-in");
     } catch (error) {
-      // On error
       toast.error(
-        `Erro ao desconectar-se: ${error instanceof Error ? error.message : "Tente novamente."}`,
+        `Erro ao desconectar-se: ${
+          error instanceof Error ? error.message : "Tente novamente."
+        }`,
       );
     } finally {
       setIsLeaving(false);
     }
   };
+
   return (
     <SidebarFooter>
       <SidebarMenu>
@@ -43,9 +48,15 @@ const SidebarFooterComponent = () => {
             onClick={handleSignOut}
             variant={"destructive"}
             className="w-full"
+            disabled={isLeaving}
           >
             {!isLeaving && "Sair"}
-            {isLeaving && "Desconectando..."}
+            {isLeaving && (
+              <>
+                <CircleSlash className="animate-spin" />
+                <span className="ml-2">Desconectando...</span>
+              </>
+            )}
           </Button>
         </SidebarMenuItem>
       </SidebarMenu>
