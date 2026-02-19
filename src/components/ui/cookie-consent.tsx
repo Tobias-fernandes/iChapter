@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getCookie, setCookie } from "@/shared/lib/cookie.client";
+import { getCookie, setCookie } from "@/shared/lib/cookies/cookie.client";
 import { COOKIE_CONFIG } from "@/shared/config/cookie.config";
 import { COOKIE_NAMES } from "@/shared/constants/cookie-names";
 
@@ -44,7 +44,7 @@ const CookieConsent: React.FC = () => {
           <p className="text-sm text-muted-foreground">
             Nós usamos cookies para melhorar sua experiência e analisar o
             tráfego. Ao clicar em &quot;Aceitar&quot;, você concorda com nossa{" "}
-            <Link href="/" className="underline">
+            <Link href="/privacy-policy" className="underline">
               Política de Cookies
             </Link>
             .

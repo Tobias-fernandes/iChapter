@@ -1,4 +1,4 @@
-import { CookieOptions } from "../types/cookie.types";
+import { CookieOptions } from "@/shared/types/cookie.types";
 
 const getCookie = (name: string): string | null => {
   if (typeof document === "undefined") return null;

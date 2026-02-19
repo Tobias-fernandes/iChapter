@@ -2,7 +2,7 @@
 
 import { Drawer as DrawerPrimitive } from "vaul";
 
-import { cn } from "@/lib/classMerge";
+import { cn } from "@/shared/lib/classMerge";
 import { ComponentProps } from "react";
 
 function Drawer({ ...props }: ComponentProps<typeof DrawerPrimitive.Root>) {

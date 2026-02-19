@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  pageExtensions: ["ts", "tsx", "md", "mdx"],
   images: {
     formats: ["image/webp", "image/avif"],
     remotePatterns: [
@@ -24,6 +25,7 @@ const nextConfig: NextConfig = {
   experimental: {
     typedEnv: true,
     authInterrupts: true,
+    mdxRs: true,
   },
 
   async headers() {
@@ -44,4 +46,10 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+import createMDX from "@next/mdx";
+
+const withMDX = createMDX({
+  extension: /\.mdx?$/,
+});
+
+export default withMDX(nextConfig);

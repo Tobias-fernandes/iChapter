@@ -3,7 +3,7 @@
 import { XIcon } from "lucide-react";
 import { Dialog as SheetPrimitive } from "radix-ui";
 
-import { cn } from "@/lib/classMerge/index";
+import { cn } from "@/shared/lib/classMerge/index";
 import { ComponentProps } from "react";
 
 function Sheet({ ...props }: ComponentProps<typeof SheetPrimitive.Root>) {

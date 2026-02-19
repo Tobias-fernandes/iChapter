@@ -10,7 +10,7 @@ import {
 import { Moon, Sun } from "lucide-react";
 import { flushSync } from "react-dom";
 
-import { cn } from "@/lib/classMerge";
+import { cn } from "@/shared/lib/classMerge";
 import { Button } from "./button";
 
 interface AnimatedThemeTogglerProps extends ComponentPropsWithoutRef<"button"> {
@@ -96,7 +96,7 @@ export const AnimatedThemeToggler = ({
     >
       {isDark && <Sun className="size-6" />}
       {!isDark && <Moon className="size-6" />}
-      
+
       <span className="sr-only">Toggle theme</span>
     </Button>
   );

@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 
-import { cn } from "@/lib/classMerge/index";
+import { cn } from "@/shared/lib/classMerge/index";
 import { ComponentProps } from "react";
 
 const buttonVariants = cva(

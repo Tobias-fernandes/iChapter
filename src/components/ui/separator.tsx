@@ -2,7 +2,7 @@
 
 import { Separator as SeparatorPrimitive } from "radix-ui";
 
-import { cn } from "@/lib/classMerge/index";
+import { cn } from "@/shared/lib/classMerge/index";
 import { ComponentProps } from "react";
 
 function Separator({

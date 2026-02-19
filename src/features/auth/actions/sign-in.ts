@@ -1,6 +1,6 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/supabaseServer";
+import { createClient } from "@/shared/lib/supabase/supabaseServer";
 
 export async function signIn(email: string, password: string) {
   const supabase = await createClient();

@@ -12,7 +12,7 @@ import {
   type FieldValues,
 } from "react-hook-form";
 
-import { cn } from "@/lib/classMerge/index";
+import { cn } from "@/shared/lib/classMerge/index";
 import { Label } from "@/components/ui/label";
 import { createContext, useContext, useId } from "react";
 import { ComponentProps } from "react";
