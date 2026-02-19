@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/input-password";
 import { toast } from "sonner";
 import { Loader2Icon } from "lucide-react";
-import { signIn } from "@/features/auth/actions/sign-in";
+import { signup } from "@/features/auth/actions/sign-up";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -94,19 +94,16 @@ const SignUpForm = () => {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      const { error } = await signIn(values.email, values.password);
+      const { error } = await signup(values.email, values.password);
 
       if (error) {
         throw new Error(error);
       }
 
-      toast.success("Login realizado com sucesso!");
+      toast.success("Conta criada com sucesso!");
       router.push("/dashboard");
     } catch (error) {
-      toast.error(
-        (error as Error).message ||
-          "Ocorreu um erro ao tentar entrar. Por favor, tente novamente.",
-      );
+      toast.error((error as Error).message);
     }
   };
 
