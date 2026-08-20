@@ -42,20 +42,18 @@ const updateSession = async (request: NextRequest) => {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isPublicRoute = PUBLIC_ROUTES.includes(request.nextUrl.pathname);
-  const isPrivateRoute = PRIVATE_ROUTES.includes(request.nextUrl.pathname);
+  const pathname = request.nextUrl.pathname;
+
+  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
+  const isPrivateRoute = PRIVATE_ROUTES.includes(pathname);
 
   // If the user is not authenticated and tries to access a private route, redirect them to the unauthorized page.
-  if (!user && isPrivateRoute && !isPublicRoute) {
-    return NextResponse.redirect(new URL("/unauthorized", request.url));
-  }
+  // if (!user && isPrivateRoute && !isPublicRoute) {
+  // return NextResponse.redirect(new URL("/unauthorized", request.url));
+  // }
 
   // If the user is authenticated and tries to access the sign-in or sign-up page, redirect them to the dashboard.
-  if (
-    user &&
-    (request.nextUrl.pathname === "/sign-in" ||
-      request.nextUrl.pathname === "/sign-up")
-  ) {
+  if (user && (pathname === "/sign-in" || pathname === "/sign-up")) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 

@@ -14,9 +14,9 @@
   "rtl": false,
   "aliases": {
     "components": "@/components",
-    "utils": "@/shared/lib/",
+    "utils": "@/shared/lib/classMerge",
     "ui": "@/components/ui",
-    "lib": "@/shared/lib/classMerge",
+    "lib": "@/shared/lib/",
     "hooks": "@/hooks"
   },
   "registries": {

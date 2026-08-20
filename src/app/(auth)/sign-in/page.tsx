@@ -1,7 +1,7 @@
 "use client";
 
 import { Crown, Shield, Users } from "lucide-react";
-import SignInForm from "./_components/signInForm";
+import { SignInFormComponent } from "./_components/signInForm";
 
 const SignInPage = () => {
   const features = [
@@ -49,7 +49,7 @@ const SignInPage = () => {
 
         <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-8">
           <div className="w-full max-w-md">
-            <SignInForm />
+            <SignInFormComponent />
           </div>
         </div>
       </div>

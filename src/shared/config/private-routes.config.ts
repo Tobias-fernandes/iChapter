@@ -1,4 +1,8 @@
-const SUPER_ADMIN_ROUTES = ["/admin", "/admin/*"];
+// import { SIDEBAR_ROUTES } from "../constants/sidebar-routes";
+
+const SUPER_ADMIN_ROUTES = {
+  
+};
 
 const STATE_ADMIN_ROUTES = ["/admin", "/admin/*"];
 

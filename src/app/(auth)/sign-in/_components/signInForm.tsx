@@ -22,7 +22,6 @@ import { toast } from "sonner";
 import { Loader2Icon } from "lucide-react";
 import { signIn } from "@/features/auth/actions/sign-in";
 
-
 const formSchema = z.object({
   email: z.email({ message: "Por favor, insira um e-mail válido." }),
 
@@ -55,10 +54,7 @@ const SignInFooter: React.FC = () => (
 
 const SignInForgot: React.FC = () => (
   <div className="flex items-center justify-end">
-    <Link
-      href={"/"}
-      className="text-sm text-primary/50"
-    >
+    <Link href={"/"} className="text-sm text-primary/50">
       Esqueceu sua senha?
     </Link>
   </div>
@@ -151,7 +147,7 @@ const LoginForm = () => {
   );
 };
 
-const SignInForm: React.FC = () => {
+const SignInFormComponent: React.FC = () => {
   return (
     <div className="flex justify-center items-center">
       <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
@@ -165,4 +161,4 @@ const SignInForm: React.FC = () => {
   );
 };
 
-export default SignInForm;
+export { SignInFormComponent };

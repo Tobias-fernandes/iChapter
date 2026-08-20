@@ -9,6 +9,7 @@ import {
   Calendar,
   CircleDollarSign,
   Users,
+  CalendarArrowUp,
 } from "lucide-react";
 
 import { Sidebar } from "@/components/ui/sidebar";
@@ -42,6 +43,12 @@ const dataMocks: IDataMocks = {
         { title: "Membros", url: "/members", icon: Users },
         { title: "Calendário", url: "/calendar", icon: Calendar },
         { title: "Tesouraria", url: "/treasury", icon: CircleDollarSign },
+      ],
+    },
+    {
+      label: "GCE e GE",
+      items: [
+        { title: "Calendário", url: "/state-council", icon: CalendarArrowUp },
       ],
     },
   ],

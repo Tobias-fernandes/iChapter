@@ -8,13 +8,14 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Crown } from "lucide-react";
+import { FormatText } from "@/shared/lib/format";
 
 // Fake data
 const dataMocks = {
   name: "Tobias",
   email: "tobias@gmail.com",
   avatar: undefined,
-  position: "Mestre Conselheiro",
+  position: "Mestre Conselheiro Regional",
 };
 
 const UserCard = () => {
@@ -34,7 +35,7 @@ const UserCard = () => {
             </p>
           </div>
           <Badge variant={"outline"} className="text-xs">
-            {dataMocks.position}
+            {FormatText(dataMocks.position, 30)}
           </Badge>
         </div>
       </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -30,17 +29,12 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import { useRouter } from "next/navigation";
+import { Route } from "next";
 
 const formSchema = z
   .object({
     email: z.email({ message: "Por favor, insira um e-mail válido." }),
-    idDemolay: z
-      .string({
-        message: "O ID Demolay é obrigatório.",
-      })
-      .refine((val) => /^\d+$/.test(val), {
-        message: "O ID Demolay deve conter apenas números.",
-      }),
     password: z.string().min(6, {
       message: "A senha deve ter pelo menos 6 caracteres.",
     }),
@@ -85,7 +79,6 @@ const SignUpForm = () => {
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: "",
-      idDemolay: "",
       acceptTerms: false,
       password: "",
       confirmPassword: "",
@@ -99,9 +92,8 @@ const SignUpForm = () => {
       if (error) {
         throw new Error(error);
       }
-
+      router.push("/welcome" as Route);
       toast.success("Conta criada com sucesso!");
-      router.push("/dashboard");
     } catch (error) {
       toast.error((error as Error).message);
     }
@@ -120,23 +112,6 @@ const SignUpForm = () => {
                 <Input
                   placeholder="Digite seu e-mail"
                   autoComplete="email"
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />{" "}
-        <FormField
-          control={form.control}
-          name="idDemolay"
-          render={({ field }) => (
-            <FormItem className="mb-5">
-              <FormLabel>ID Demolay</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Digite seu ID Demolay"
-                  autoComplete="id-demolay"
                   {...field}
                 />
               </FormControl>
@@ -247,4 +222,4 @@ const SignUpFormComponent: React.FC = () => {
   );
 };
 
-export default SignUpFormComponent;
+export { SignUpFormComponent };

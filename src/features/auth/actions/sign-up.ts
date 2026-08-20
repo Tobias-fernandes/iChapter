@@ -10,11 +10,19 @@ export async function signup(email: string, password: string) {
     password,
   });
 
+  // if (error) {
+  //   return {
+  //     success: false,
+  //     error:
+  //       "Ocorreu um erro ao tentar criar sua conta. Verifique sua conexão e tente novamente.",
+  //   };
+  // }
+
   if (error) {
+    console.error("SUPABASE ERROR:", error);
     return {
       success: false,
-      error:
-        "Ocorreu um erro ao tentar criar sua conta. Verifique sua conexão e tente novamente.",
+      error: error.message,
     };
   }
 

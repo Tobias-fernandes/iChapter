@@ -2,8 +2,13 @@
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Header = () => {
+  const pathname = usePathname();
+
+  if (pathname === "/welcome") return null;
+
   return (
     <header className="absolute top-4 right-4">
       <Button
